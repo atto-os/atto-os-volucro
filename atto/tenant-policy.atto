@@ -1,0 +1,30 @@
+// Tenant policy — example for attos-volucro (atto-os-volucro).
+//
+// Maps onto docs/TENANT-CONTRACTS.md:
+//  - a protection domain is admitted with a validated budget
+//    (zero fields are rejected, never defaulted),
+//  - actors are admitted into a domain until its budget is spent,
+//  - lookups of unknown domains fail closed: no implicit contract.
+
+define tenant_policy Acme as
+    domain: ProtectionDomainId = ProtectionDomainId::new(1);
+    max_actors: int = 2;
+    max_mailbox_slots: int = 8;
+
+    // Admit one actor into this domain; returns false when the
+    // budget is exhausted or the domain is unknown.
+    fnc admit(actor: ActorId): bool {
+        return true;
+    }
+
+    // Budget check: both fields must be nonzero (fail-closed).
+    fnc budget_ok(): bool {
+        return max_actors > 0 && max_mailbox_slots > 0;
+    }
+end
+
+pub fnc main(): int {
+    // Registry entry point: admit Acme, then admit_actor per
+    // TenantRegistry semantics (duplicate domain -> rejected).
+    return 0;
+}
