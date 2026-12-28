@@ -6,6 +6,10 @@
 //! bounded registry; every lookup fails closed on unknown domains.
 #![forbid(unsafe_code)]
 
+pub mod timeline;
+
+pub use timeline::{Event, Reject, Timeline};
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct ProtectionDomainId(u32);
 
