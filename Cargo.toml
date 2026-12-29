@@ -4,3 +4,6 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
+
+[dev-dependencies]
+attos-kernel = { git = "https://github.com/atto-os/atto-os-kernel", rev = "20e85d73fc18f8871627d086e61deb6335cf5165" }

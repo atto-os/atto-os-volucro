@@ -3,5 +3,13 @@
 version = 4
 
 [[package]]
+name = "attos-kernel"
+version = "0.1.0"
+source = "git+https://github.com/atto-os/atto-os-kernel?rev=20e85d73fc18f8871627d086e61deb6335cf5165#20e85d73fc18f8871627d086e61deb6335cf5165"
+
+[[package]]
 name = "attos-volucro"
 version = "0.1.0"
+dependencies = [
+ "attos-kernel",
+]
